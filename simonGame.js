@@ -8,13 +8,12 @@ let level = 0;
 
 let h2=document.querySelector("h2");
 
-document.addEventListener("keypress",function(){
-    if(started == false){
-        console.log("Game is Started");
-        started = true;
+let startBtn = document.querySelector("#start");
 
-        levelUp();
-    }
+startBtn.addEventListener("click", function(){
+    started = true;
+    startBtn.disabled = true;
+    levelUp();
 });
 
 function btnFlash(btn){
@@ -33,9 +32,6 @@ function levelUp(){
     let randIdx = Math.floor(Math.random()*btns.length);
     let randColor = btns[randIdx];
     let randBtn = document.querySelector(`.${randColor}`);
-    // console.log(randIdx);
-    // console.log(randColor);
-    // console.log(randBtn);
     gameSeq.push(randColor);
     console.log(gameSeq);
     btnFlash(randBtn);
@@ -47,7 +43,7 @@ function checkAns(idx){
             setTimeout(levelUp,1000);
         }
     }else{
-        h2.innerHTML =`Game Over! Your score is <b>${level}</b><br>Press any key to start.`;
+        h2.innerHTML = `Game Over! Your score is <b>${level}</b><br>Click Start to play again.`;
         document.querySelector("body").style.backgroundColor="red";
         setTimeout(function(){
             document.querySelector("body").style.backgroundColor="beige";
@@ -58,6 +54,7 @@ function checkAns(idx){
 }
 
 function btnPress(){
+    if (!started) return;
     let btn=this;
     btnFlash(btn);
 
@@ -77,6 +74,7 @@ function reset(){
     gameSeq=[];
     userSeq=[];
     level=0;
+    startBtn.disabled = false;
 }
 
 let highScore=0;
